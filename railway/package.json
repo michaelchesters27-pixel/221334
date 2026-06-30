@@ -1,0 +1,21 @@
+{
+  "name": "xauusd-railway-websocket-hub",
+  "version": "1.0.0",
+  "description": "Railway WebSocket hub for XAUUSD Smart Money Machine. One Twelve Data connection, candle builder, BOS/CHoCH, supply/demand zones, Supabase writer, frontend broadcaster.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

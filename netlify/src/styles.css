@@ -1,0 +1,53 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #eef2ff;
+  background: #070a12;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(circle at top, #172036 0, #070a12 42%, #05060a 100%); }
+main { width: min(1220px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 44px; }
+.hero { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; margin-bottom: 22px; }
+.eyebrow { margin: 0 0 6px; color: #8fb0ff; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; }
+h1 { margin: 0; font-size: clamp(34px, 6vw, 64px); line-height: .95; }
+.sub { margin: 12px 0 0; color: #a7b1c8; max-width: 760px; }
+.statusStack { display: grid; gap: 8px; min-width: 250px; }
+.status { border: 1px solid #29324a; background: rgba(20, 27, 45, .78); border-radius: 999px; padding: 9px 12px; color: #aeb8cf; font-size: 13px; }
+.status.on { border-color: rgba(49, 220, 151, .45); color: #6ff0be; }
+.status.off { border-color: rgba(246, 107, 107, .35); color: #ff9b9b; }
+.errorBox { border: 1px solid rgba(255, 112, 112, .5); background: rgba(100, 20, 20, .35); padding: 14px 16px; border-radius: 16px; margin-bottom: 18px; color: #ffd3d3; }
+.topGrid { display: grid; grid-template-columns: 1.2fr 1fr .9fr; gap: 14px; margin-bottom: 14px; }
+.priceCard, .biasCard, .card { border: 1px solid rgba(120, 139, 180, .18); background: rgba(13, 18, 32, .78); box-shadow: 0 18px 60px rgba(0,0,0,.32); backdrop-filter: blur(12px); border-radius: 22px; padding: 20px; }
+.priceCard small, .biasCard small, .zoneGrid small, .structureGrid small { color: #8d98b1; display: block; margin-bottom: 7px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+.priceCard strong, .biasCard strong { display: block; font-size: clamp(30px, 5vw, 52px); line-height: 1; margin-bottom: 9px; }
+.priceCard span, .biasCard span { color: #aeb8cf; }
+.biasCard.bullish { border-color: rgba(42, 220, 143, .55); box-shadow: 0 0 38px rgba(42, 220, 143, .13); }
+.biasCard.bearish { border-color: rgba(255, 85, 126, .6); box-shadow: 0 0 38px rgba(255, 85, 126, .13); }
+.biasCard.neutral { border-color: rgba(248, 203, 89, .45); }
+.grid { display: grid; gap: 14px; margin-bottom: 14px; }
+.grid.two { grid-template-columns: 1fr 1fr; }
+.cardHeader { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+h2 { margin: 0; font-size: 19px; }
+.pill { border: 1px solid #39445e; border-radius: 999px; padding: 6px 10px; color: #c7d1e8; font-size: 12px; text-transform: uppercase; font-weight: 800; letter-spacing: .06em; }
+.pill.bullish { border-color: rgba(42, 220, 143, .45); color: #6ff0be; }
+.pill.bearish { border-color: rgba(255, 85, 126, .45); color: #ff9bba; }
+.pill.neutral { border-color: rgba(248, 203, 89, .45); color: #ffe08a; }
+.zone.supply { border-color: rgba(255, 85, 126, .28); }
+.zone.demand { border-color: rgba(42, 220, 143, .25); }
+.zoneGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.zoneGrid > div, .structureGrid > div { background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.05); border-radius: 15px; padding: 12px; min-height: 72px; }
+.zoneGrid strong, .structureGrid strong { font-size: 19px; word-break: break-word; }
+.zoneGrid .wide { grid-column: 1 / -1; }
+.structureGrid { display: grid; grid-template-columns: .8fr 1.4fr .8fr; gap: 12px; }
+.verdict p { margin: 12px 0 0; font-size: 18px; line-height: 1.55; color: #dfe6f7; }
+.muted { color: #8d98b1; line-height: 1.5; }
+.raw summary { cursor: pointer; color: #9fb5ff; font-weight: 800; }
+pre { overflow: auto; max-height: 460px; background: #03050b; border: 1px solid #1c263d; border-radius: 14px; padding: 14px; color: #c4d0ea; }
+@media (max-width: 850px) {
+  .hero { display: grid; }
+  .statusStack { min-width: 0; }
+  .topGrid, .grid.two { grid-template-columns: 1fr; }
+  .structureGrid { grid-template-columns: 1fr; }
+}

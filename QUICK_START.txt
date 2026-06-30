@@ -1,0 +1,32 @@
+JOANNE - NO CODEX NEEDED.
+
+1) Create BRAND NEW Supabase project.
+2) Run supabase/schema.sql in SQL editor.
+3) Create BRAND NEW Railway service from railway folder.
+4) Add Railway variables:
+
+PORT=8080
+TWELVE_DATA_API_KEY=your_key
+TD_SYMBOL=XAU/USD
+SYMBOL=XAUUSD
+SUPABASE_URL=your_new_supabase_url
+SUPABASE_SERVICE_ROLE_KEY=your_new_service_role_key
+
+5) Deploy Railway.
+6) Copy Railway public URL and change https:// to wss://
+7) Create BRAND NEW Netlify site from netlify folder.
+8) Add Netlify variables:
+
+VITE_RAILWAY_WS_URL=wss://your-railway-service.up.railway.app
+VITE_SUPABASE_URL=your_new_supabase_url
+VITE_SUPABASE_ANON_KEY=your_new_anon_key
+
+9) Netlify build command:
+npm run build
+
+10) Netlify publish directory:
+dist
+
+IMPORTANT:
+Service role key goes in Railway only.
+Never put service role key in Netlify.
