@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PAT Testing Tyrone Review App</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="PAT Reviews" />
+  <style>
+    :root {
+      --bg: #07111f;
+      --card: #101827;
+      --card2: #152235;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --line: #334155;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #07111f 0%, #0f172a 55%, #020617 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px;
+    }
+    .app {
+      max-width: 760px;
+      margin: 0 auto;
+      padding-bottom: 40px;
+    }
+    .top {
+      background: linear-gradient(135deg, rgba(56,189,248,.2), rgba(34,197,94,.14));
+      border: 1px solid rgba(148,163,184,.25);
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: #0f172a;
+      border: 1px solid rgba(255,255,255,.14);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #7dd3fc;
+      font-size: 19px;
+    }
+    h1 {
+      font-size: 24px;
+      margin: 0;
+      letter-spacing: -.5px;
+    }
+    .sub {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.4;
+      font-size: 14px;
+    }
+    .card {
+      background: rgba(16,24,39,.96);
+      border: 1px solid rgba(148,163,184,.24);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 14px 35px rgba(0,0,0,.24);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      margin: 12px 0 6px;
+      color: #dbeafe;
+    }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 16px;
+      background: #020617;
+      color: var(--text);
+      outline: none;
+    }
+    textarea {
+      min-height: 190px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(56,189,248,.18);
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    button, a.button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 15px;
+      min-height: 48px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      color: #001018;
+      background: var(--blue);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 auto;
+    }
+    button.green, a.green { background: var(--green); color: #02130a; }
+    button.dark, a.dark { background: #334155; color: #f8fafc; border: 1px solid rgba(148,163,184,.25); }
+    button.orange { background: var(--orange); color: #170f00; }
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+    .success {
+      color: #86efac;
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+    .linkbox {
+      background: #020617;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      overflow-wrap: anywhere;
+      color: #bae6fd;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .warn {
+      background: rgba(245,158,11,.12);
+      border: 1px solid rgba(245,158,11,.26);
+      color: #fde68a;
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-top: 12px;
+    }
+    .qr {
+      background: #fff;
+      color: #111827;
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 12px;
+    }
+    .qr h3 { margin: 0 0 6px; font-size: 22px; }
+    .qr p { margin: 0 0 12px; color: #374151; font-size: 14px; }
+    .qr img { width: 220px; height: 220px; object-fit: contain; border: 1px solid #e5e7eb; border-radius: 12px; }
+    @media (max-width: 480px) {
+      body { padding: 10px; }
+      h1 { font-size: 21px; }
+      .card { padding: 14px; }
+      button, a.button { width: 100%; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printCard, #printCard * { visibility: visible; }
+      #printCard {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+      .qr {
+        border: 2px solid #111;
+        width: 120mm;
+        margin: 20mm auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="top">
+      <div class="brand">
+        <div class="logo">PAT</div>
+        <div>
+          <h1>PAT Testing Tyrone Review App</h1>
+          <p class="sub">Personal app for sending Google review requests by WhatsApp, SMS, or copy/paste.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Customer details</h2>
+      <label for="customerName">Customer first name</label>
+      <input id="customerName" placeholder="Example: Evelina" oninput="build()" />
+
+      <label for="phone">Customer mobile number</label>
+      <input id="phone" placeholder="Example: 07818 316279" oninput="build()" />
+
+      <label for="service">Service</label>
+      <select id="service" onchange="build()">
+        <option>PAT testing</option>
+        <option>PAT testing certificate</option>
+        <option>landlord PAT testing</option>
+        <option>business PAT testing</option>
+        <option>school/nursery PAT testing</option>
+        <option>appliance testing</option>
+      </select>
+
+      <div class="warn">Only ask genuine customers for honest feedback. Do not offer money, discounts, prizes, free work, or rewards for reviews.</div>
+    </section>
+
+    <section class="card">
+      <h2>Message to send</h2>
+      <textarea id="message"></textarea>
+      <div class="row">
+        <button onclick="copyMessage()">Copy message</button>
+        <button class="green" onclick="openWhatsApp()">Open WhatsApp</button>
+        <button class="dark" onclick="openSms()">Open SMS</button>
+      </div>
+      <div id="status" class="success"></div>
+    </section>
+
+    <section class="card">
+      <h2>Gentle reminder</h2>
+      <textarea id="reminder"></textarea>
+      <div class="row">
+        <button onclick="copyReminder()">Copy reminder</button>
+        <button class="green" onclick="openWhatsApp(true)">WhatsApp reminder</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Your personalised review link</h2>
+      <div class="linkbox" id="personalLink"></div>
+      <div class="row">
+        <button onclick="copyPersonalLink()">Copy review link</button>
+        <a class="button dark" id="openReview" target="_blank" rel="noopener">Open review page</a>
+      </div>
+      <p class="note" id="linkNote"></p>
+
+      <div id="printCard">
+        <div class="qr">
+          <h3>Leave us a Google Review</h3>
+          <p>Scan this code. It only takes a minute and really helps a local business.</p>
+          <img id="qrImg" alt="Review QR code" />
+          <p><strong>PAT Testing Tyrone</strong></p>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="dark" onclick="refreshQr()">Refresh QR</button>
+        <button class="orange" onclick="window.print()">Print QR card</button>
+      </div>
+    </section>
+  </div>
+
+<script>
+  const BUSINESS_NAME = "PAT Testing Tyrone";
+  const GOOGLE_REVIEW_LINK = "https://g.page/r/CddAaRb_mlpQEBM/review";
+
+  function isHosted() {
+    return location.protocol === "https:" || location.protocol === "http:";
+  }
+
+  function personalisedReviewLink() {
+    if (isHosted() && !location.href.startsWith("file:")) {
+      return location.origin + "/review/";
+    }
+    return GOOGLE_REVIEW_LINK;
+  }
+
+  function firstName() {
+    const raw = document.getElementById("customerName").value.trim();
+    return raw ? raw.split(/\s+/)[0] : "there";
+  }
+
+  function service() {
+    return document.getElementById("service").value || "PAT testing";
+  }
+
+  function phoneClean() {
+    let p = (document.getElementById("phone").value || "").replace(/[^\d+]/g, "");
+    if (p.startsWith("+")) p = p.substring(1);
+    if (p.startsWith("00")) p = p.substring(2);
+    if (p.startsWith("0")) p = "44" + p.substring(1);
+    return p;
+  }
+
+  function build() {
+    const name = firstName();
+    const link = personalisedReviewLink();
+    const main = `Hi ${name}, thanks again for choosing ${BUSINESS_NAME} for your ${service()}.
+
+If you were happy with the service, could you leave us a quick Google review? It really helps a local business.
+
+${link}
+
+Thanks,
+${BUSINESS_NAME}`;
+
+    const rem = `Hi ${name}, just a wee reminder — if you were happy with the ${service()}, a quick Google review would really help us.
+
+${link}
+
+Thanks again,
+${BUSINESS_NAME}`;
+
+    document.getElementById("message").value = main;
+    document.getElementById("reminder").value = rem;
+    document.getElementById("personalLink").textContent = link;
+    document.getElementById("openReview").href = link;
+    document.getElementById("linkNote").textContent = isHosted()
+      ? "This is personalised because it uses your app/website address and redirects customers to your Google review page."
+      : "At the minute this is using your Google review link. To make it personalised, upload the app to Netlify or put the /review page on pattestingtyrone.co.uk.";
+    refreshQr();
+  }
+
+  async function copy(txt, msg) {
+    try {
+      await navigator.clipboard.writeText(txt);
+      document.getElementById("status").textContent = msg;
+    } catch (e) {
+      document.getElementById("status").textContent = "Could not auto-copy. Hold on the text and copy manually.";
+    }
+  }
+
+  function copyMessage() { build(); copy(document.getElementById("message").value, "Message copied."); }
+  function copyReminder() { build(); copy(document.getElementById("reminder").value, "Reminder copied."); }
+  function copyPersonalLink() { build(); copy(personalisedReviewLink(), "Review link copied."); }
+
+  function openWhatsApp(reminder=false) {
+    build();
+    const text = encodeURIComponent(reminder ? document.getElementById("reminder").value : document.getElementById("message").value);
+    const p = phoneClean();
+    const url = p ? `https://wa.me/${p}?text=${text}` : `https://wa.me/?text=${text}`;
+    window.open(url, "_blank");
+  }
+
+  function openSms() {
+    build();
+    const phone = document.getElementById("phone").value.trim();
+    const text = encodeURIComponent(document.getElementById("message").value);
+    const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?";
+    window.location.href = `sms:${phone}${sep}body=${text}`;
+  }
+
+  function refreshQr() {
+    const link = personalisedReviewLink();
+    const img = document.getElementById("qrImg");
+    img.src = "https://api.qrserver.com/v1/create-qr-code/?size=440x440&data=" + encodeURIComponent(link);
+  }
+
+  if ("serviceWorker" in navigator && isHosted()) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+
+  build();
+</script>
+</body>
+</html>
